@@ -1,0 +1,50 @@
+{
+  "name": "vscode-chess",
+  "displayName": "VS Code Chess",
+  "description": "Two-player online chess in a VS Code panel",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "chess.newGame",
+        "title": "Chess: New Game"
+      },
+      {
+        "command": "chess.joinGame",
+        "title": "Chess: Join Game"
+      }
+    ],
+    "configuration": {
+      "title": "Chess",
+      "properties": {
+        "chess.serverUrl": {
+          "type": "string",
+          "default": "",
+          "description": "PartyKit server base URL (e.g. wss://chess-vscode.yourname.partykit.dev)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "build": "tsc -p ./ && node esbuild.cjs",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.2",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0"
+  }
+}
